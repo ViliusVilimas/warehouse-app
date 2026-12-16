@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Warehouse",
+    "slug": "warehouse-app",
+    "version": "1.0.0",
+    "plugins": [
+      ["expo-camera", { "cameraPermission": "Camera is needed to scan codes" }]
+    ]
+  }
+}
