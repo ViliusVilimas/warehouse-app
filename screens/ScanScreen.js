@@ -30,7 +30,6 @@ export default function ScanScreen() {
       await receiveItem(data);
       setMessage(`Received 1 × ${item.name}`);
     }
-    // receive + new item: form below is shown
   };
 
   const saveNew = async () => {

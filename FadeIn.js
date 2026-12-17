@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Animated } from 'react-native';
 
-// The one animation used in the app: fade + slide up
 export default function FadeIn({ children, style }) {
   const v = useRef(new Animated.Value(0)).current;
   useEffect(() => {

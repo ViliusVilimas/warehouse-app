@@ -6,7 +6,7 @@ import {
   onAuthStateChanged,
 } from 'firebase/auth';
 import { collection, doc, setDoc, addDoc, updateDoc, increment, onSnapshot } from 'firebase/firestore';
-import { auth, db } from '../test2';
+import { auth, db } from '../firebase';
 
 const AppContext = createContext();
 export const useApp = () => useContext(AppContext);
@@ -15,13 +15,11 @@ const docId = (code) => encodeURIComponent(code);
 
 export function AppProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [items, setItems] = useState([]);   // all items (including quantity 0)
+  const [items, setItems] = useState([]);   // all items
   const [issued, setIssued] = useState([]); // issue log
 
-  // Auth state
   useEffect(() => onAuthStateChanged(auth, setUser), []);
 
-  // Live data from Firestore once logged in
   useEffect(() => {
     if (!user) return;
     const u1 = onSnapshot(collection(db, 'items'), (snap) => setItems(snap.docs.map((d) => d.data())));
@@ -45,7 +43,6 @@ export function AppProvider({ children }) {
 
   const findItem = (code) => items.find((i) => i.code === code);
 
-  // Receive: +1 if code exists (even if quantity was 0), otherwise create new item
   const receiveItem = async (code, name, description) => {
     if (findItem(code)) {
       await updateDoc(doc(db, 'items', docId(code)), { quantity: increment(1) });
@@ -61,7 +58,6 @@ export function AppProvider({ children }) {
     }
   };
 
-  // Issue: -1 and write a separate record to the "issued" collection
   const issueItem = async (code) => {
     const item = findItem(code);
     await updateDoc(doc(db, 'items', docId(code)), { quantity: increment(-1) });
